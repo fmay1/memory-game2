@@ -77,7 +77,7 @@
 </head>
 <body>
     <h1>Memory Game</h1>
-    <div class="stats">Moves: <span id="move-count">0</span></div>
+    <div class="stats">Moves: <span id="move-count">0</span> | Time: <span id="time-count">0</span>s</div>
     <div class="grid" id="game-grid"></div>
     <button id="new-game-btn">New Game</button>
     <div class="congrats" id="congrats-msg"></div>
@@ -89,9 +89,12 @@
         let moves = 0;
         let matchedPairs = 0;
         let isLocked = false;
+        let startTime = null;
+        let timerInterval = null;
 
         const gridEl = document.getElementById('game-grid');
         const moveCountEl = document.getElementById('move-count');
+        const timeCountEl = document.getElementById('time-count');
         const congratsEl = document.getElementById('congrats-msg');
         const newGameBtn = document.getElementById('new-game-btn');
 
@@ -109,8 +112,14 @@
             matchedPairs = 0;
             isLocked = false;
             moveCountEl.textContent = moves;
+            timeCountEl.textContent = '0';
             congratsEl.style.display = 'none';
             gridEl.innerHTML = '';
+
+            // Reset timer
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = null;
+            startTime = null;
 
             cards = shuffle([...emojis, ...emojis]);
 
@@ -127,6 +136,15 @@
         function handleCardClick(card) {
             if (isLocked || card.classList.contains('flipped') || card.classList.contains('matched')) {
                 return;
+            }
+
+            // Start timer on first flip
+            if (!timerInterval) {
+                startTime = Date.now();
+                timerInterval = setInterval(() => {
+                    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                    timeCountEl.textContent = elapsed;
+                }, 1000);
             }
 
             card.classList.add('flipped');
@@ -153,7 +171,10 @@
                 isLocked = false;
 
                 if (matchedPairs === emojis.length) {
-                    congratsEl.textContent = 'Congratulations! You found all pairs in ' + moves + ' moves!';
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    const finalTime = Math.floor((Date.now() - startTime) / 1000);
+                    congratsEl.textContent = `Congratulations! You found all pairs in ${moves} moves and ${finalTime} seconds!`;
                     congratsEl.style.display = 'block';
                 }
             } else {
