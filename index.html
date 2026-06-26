@@ -41,6 +41,7 @@
             gap: 10px;
             margin-bottom: 20px;
             perspective: 1000px;
+            grid-auto-rows: 80px;
         }
         .card {
             width: 80px;
@@ -129,9 +130,9 @@
 
     <script>
         const themes = {
-            animals: ['🍎', '🍌', '🍇', '🍊', '🍓', '🍉'],
-            food: ['🍕', '🍔', '🌭', '🍟', '🌮', '🌯', '🥙', '🧆'],
-            symbols: ['♠️', '♥️', '♦️', '♣️', '⚡', '☀️', '☁️', '⭐']
+            animals: ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯'],
+            food: ['🍕', '🍔', '🌭', '🍟', '🌮', '🌯', '🥙', '🧆', '🍳', '🥘'],
+            symbols: ['♠️', '♥️', '♦️', '♣️', '⚡', '☀️', '☁️', '⭐', '🌙', '💎']
         };
         let currentTheme = 'animals';
 
@@ -191,7 +192,6 @@
 
             const config = difficulties[currentDifficulty];
             gridEl.style.gridTemplateColumns = `repeat(${config.cols}, 80px)`;
-            gridEl.style.gridTemplateRows = `repeat(${config.rows}, 80px)`;
 
             let availableEmojis = themes[currentTheme].slice(0, config.pairs);
             cards = shuffle([...availableEmojis, ...availableEmojis]);
