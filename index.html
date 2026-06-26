@@ -99,7 +99,7 @@
     <div class="grid" id="game-grid"></div>
     <button id="new-game-btn">New Game</button>
     <div class="congrats" id="congrats-msg"></div>
-    <div class="stats" style="margin-top: 10px;">Best: <span id="best-score">--</span></div>
+    <div class="stats" style="margin-top: 10px;">Fewest moves: <span id="best-score">--</span> | Best time: <span id="best-time">--</span>s</div>
 
     <script>
         const emojis = ['🍎', '🍌', '🍇', '🍊', '🍓', '🍉'];
@@ -111,12 +111,14 @@
         let startTime = null;
         let timerInterval = null;
         let bestScore = Infinity;
+        let bestTime = Infinity;
 
         const gridEl = document.getElementById('game-grid');
         const moveCountEl = document.getElementById('move-count');
         const timeCountEl = document.getElementById('time-count');
         const congratsEl = document.getElementById('congrats-msg');
         const bestScoreEl = document.getElementById('best-score');
+        const bestTimeEl = document.getElementById('best-time');
         const newGameBtn = document.getElementById('new-game-btn');
 
         function shuffle(array) {
@@ -209,6 +211,11 @@
                     if (moves < bestScore) {
                         bestScore = moves;
                         bestScoreEl.textContent = bestScore;
+                    }
+
+                    if (finalTime < bestTime) {
+                        bestTime = finalTime;
+                        bestTimeEl.textContent = bestTime;
                     }
                     
                     congratsEl.textContent = `Congratulations! You found all pairs in ${moves} moves and ${finalTime} seconds!`;
